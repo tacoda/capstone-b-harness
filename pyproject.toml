@@ -1,0 +1,19 @@
+[project]
+name = "mender"
+version = "0.1.0"
+description = "Capstone B — a harness around one model call that closes a single failing-test ticket"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+]
+
+# Live model call only. Absent by default — every offline self-check runs
+# without it. Install with:  uv sync --extra live
+[project.optional-dependencies]
+live = ["anthropic>=0.40"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
